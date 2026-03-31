@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0d0f12;
+  --surface: #14171c;
+  --surface2: #1a1e26;
+  --border: #252b36;
+  --border2: #2e3544;
+  --text: #e8eaf0;
+  --text2: #8b92a5;
+  --text3: #545c72;
+  --accent: #4f8ef7;
+  --accent2: #2563eb;
+  --green: #22c55e;
+  --red: #ef4444;
+  --amber: #f59e0b;
+  --shopee: #ee4d2d;
+  --tiktok: #010101;
+  --tiktok-accent: #fe2c55;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 13px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+/* Input styles */
+.input-field {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  width: 100%;
+  transition: border-color 0.15s;
+  outline: none;
+}
+.input-field:focus { border-color: var(--accent); }
+.input-field.input-yellow {
+  background: #1e1a0a;
+  border-color: #534b1a;
+  color: #f5d060;
+}
+.input-field.input-yellow:focus { border-color: #f5d060; }
+
+/* Metric card */
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+/* Table */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  background: var(--surface2);
+  color: var(--text2);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.data-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text2);
+}
+.data-table tr:hover td { background: var(--surface2); }
+.data-table td.mono { font-family: 'DM Mono', monospace; color: var(--text); }
+.data-table td.positive { color: var(--green); font-family: 'DM Mono', monospace; }
+.data-table td.negative { color: var(--red); font-family: 'DM Mono', monospace; }
+.data-table td.neutral { color: var(--text2); font-family: 'DM Mono', monospace; }
+
+/* Section label */
+.section-label {
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  padding: 4px 0;
+}
+
+/* Pill badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 500;
+}
+.badge-shopee { background: rgba(238,77,45,0.12); color: #ee4d2d; }
+.badge-tiktok { background: rgba(254,44,85,0.12); color: #fe2c55; }
+.badge-green { background: rgba(34,197,94,0.12); color: var(--green); }
+.badge-red { background: rgba(239,68,68,0.12); color: var(--red); }
+.badge-blue { background: rgba(79,142,247,0.12); color: var(--accent); }
+.badge-amber { background: rgba(245,158,11,0.12); color: var(--amber); }
+
+/* Nav */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--text2);
+  text-decoration: none;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.nav-link:hover { background: var(--surface2); color: var(--text); }
+.nav-link.active { background: var(--surface2); color: var(--text); }
+.nav-link.active .nav-dot { background: var(--accent); }
+
+/* Output row highlight */
+.output-highlight { color: var(--text); font-family: 'DM Mono', monospace; font-size: 12px; }
+.output-profit { color: var(--green); font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; }
+.output-warning { color: var(--amber); font-family: 'DM Mono', monospace; font-size: 12px; }
+.output-danger { color: var(--red); font-family: 'DM Mono', monospace; font-size: 12px; }
+
+/* Divider */
+.divider { height: 1px; background: var(--border); margin: 8px 0; }
+
+/* Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+}
+.btn-primary { background: var(--accent2); color: #fff; }
+.btn-primary:hover { background: var(--accent); }
+.btn-ghost { background: transparent; color: var(--text2); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--surface2); color: var(--text); }
+.btn-danger { background: rgba(239,68,68,0.1); color: var(--red); border: 1px solid rgba(239,68,68,0.2); }
+.btn-danger:hover { background: rgba(239,68,68,0.2); }
